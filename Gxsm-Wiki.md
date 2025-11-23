@@ -1,33 +1,33 @@
 # Getting Started
 See Gxsm4 git main page ([README.md](https://github.com/pyzahl/Gxsm4/blob/master/README.md)).
 
-# Gxsm4's native NetCDF Data Storage
-Gxsm is using NetCDF (.nc) as it's native data storage. 
+# Gxsm4's native NetCDF Data Storage Format
+Gxsm is using NetCDF (.nc) as its native data storage format. 
 https://docs.unidata.ucar.edu/netcdf-c/current/index.html
 
-NetCDF is open and various data analysis tool do support direct NetCDF data read/import. This includes Python and Matlab to meting a few.
+NetCDF is open and various data analysis tool do support direct NetCDF data read/import. This includes Python and Matlab to mention a few.
 And this HDF (includes NetCDF4) web based viewer: https://hdfviewer.com/
 
-Gxsm's stores images (but up to 4d) and all info/parameters including a full hardware state "snap shot" to NetCDF variables.
-You can use Gxsm4's own build in NetCDF data viewer to lookup every value stored. Open the file and in the Scan View open the side pane and go to the NetCDF tab as shown here:
+Gxsm stores images (up to 4d) and all info/parameters including a full hardware state "snap shot" to NetCDF variables.
+You can use Gxsm4's own built-in NetCDF data viewer to lookup every value stored. Open the file and in the Scan View open the side pane and go to the NetCDF tab as shown here:
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/2cc3ce1d-7c08-4481-b4d6-932d1f1f71d2" />
 
 
 A header with Gxsm4 version and details about used hardware (if any) is followed by various dimension variables required for any array like data sets following. 
 
-The most basic required informations about a SPM image are:
+The most basic required information about a SPM image are:
 dimx, dimy (number points in X and Y),
 time (time dimension in case of movie data, number time frames.) = 1 for a single image
 value (value dimension in case of an extra dimension for any varying parameter is used, normally none and = 1).
 
-Further dimx, dimy, value contain index to X/Y/Value mapping lookups to determine the coordinates in world units along with the offsetx/y parameters and data set rotation angle give as alpha.
+Further dimx, dimy, value contain index to X/Y/Value mapping lookups to determine the coordinates in real-world units along with the offsetx/y parameters and data set rotation angle give as alpha.
 
 dx,dy (data point spacing)
 dz data scale to unit factor. Data in FloatField has the unit as of dz after multiplication with dz:
 
 FloatField[time, value, dimy, dimx]: Raw data values as provided from hardware, no particular unit until multiplied by dz.
-IMPORTANT: While FloatField contains the unit attributes, this assumes multiplication with dz for the correct scale.
+*IMPORTANT*: While FloatField contains the unit attributes, this assumes multiplication with dz for the correct scale.
 
 Further rangex and rangey define the scan range. Base units here are Angstroems, but the unit may differ in future and is provided via attributes Info, label, var_unit, unit (holding Gxsm's internal unit identifier, see also https://github.com/pyzahl/Gxsm4/blob/master/core-source/gxsm_global.cpp )
 
