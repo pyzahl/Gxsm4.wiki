@@ -40,7 +40,8 @@ and
 the STM current setpoint for the Z-Servo (Feedback) can be found via "JSON_RedPACPALL_SPMC_Z_SERVO_SETPOINT".
 
 
-# Example with basic data only
+# Example 1
+Shown are selected basic parameters only:
 ~~~
 netcdf STM0815-Xp-Current {
 dimensions:
@@ -195,16 +196,13 @@ data:
  JSON_RedPACPALL_SPMC_SET_OFFSET_Y = -0.999999 ;
 
  ...
-
 }
-
 ~~~
 
-
-# Complete Example Gxsm4 NC file (RPSPMC connected)
-Using the ncdump utility:
+# Example 2
+Complete Gxsm4 NC file (RPSPMC connected). Using the ncdump utility:
 ~~~
-netcdf NC4Tst025-Xp-Current {
+netcdf STM0815-Xp-Current {
 dimensions:
 	time = 1 ;
 	value = 1 ;
