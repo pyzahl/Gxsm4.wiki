@@ -1,6 +1,6 @@
 -- A TEST PORTING The OLD MANUAL --
 
-# GXSM MANUAL
+# Gxsm4 MANUAL
 
 # Authors
   Percy Zahl, Andreas Klust, Stefan Schröder, Thorsten Wagner
