@@ -27,11 +27,12 @@ dx,dy (data point spacing)
 dz data scale to unit factor. Data in FloatField has the unit as of dz after multiplication with dz:
 
 FloatField[time, value, dimy, dimx]: Raw data values as provided from hardware, no particular unit until multiplied by dz.
-IMPORTANT: While float field contains the unit attributes, this assumes multiplication with dz for correct scale.
+IMPORTANT: While FloatField contains the unit attributes, this assumes multiplication with dz for the correct scale.
 
-Further rangex and rangey for scan size. Base unit here is Angstroems, but the unit may differ and is provided via attributes Info, label, var_unit, unit (holding Gxsm's internal unit identifier, see also https://github.com/pyzahl/Gxsm4/blob/master/core-source/gxsm_global.cpp )
+Further rangex and rangey define the scan range. Base units here are Angstroems, but the unit may differ in future and is provided via attributes Info, label, var_unit, unit (holding Gxsm's internal unit identifier, see also https://github.com/pyzahl/Gxsm4/blob/master/core-source/gxsm_global.cpp )
 
-rangez is usually irrelevant, but it contains the data unit. To compute the value in the correct unit the unit-less data in FloatField.
+rangez is irrelevant for 2d data sets, but it contains the FloatField's assigned unit used by Gxsm.
+To compute the value in the correct units the unit-less data in FloatField must be scaled by dz.
 
 Further SPM specific parameters like Bias, Setpoints, etc. are provided via hardware specific parameter attachments and names differ between hardware generations. Examples for latest RPSPMC:
 
