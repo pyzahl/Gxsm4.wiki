@@ -1,5 +1,5 @@
 # Getting Started
-
+See Gxsm4 git main page ([README.md](https://github.com/pyzahl/Gxsm4/blob/master/README.md)).
 
 # Gxsm4's native NetCDF Data Storage
 Gxsm is using NetCDF (.nc) as it's native data storage. 
