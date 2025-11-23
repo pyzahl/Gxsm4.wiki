@@ -11,7 +11,8 @@ And this HDF (includes NetCDF4) web based viewer: https://hdfviewer.com/
 Gxsm's stores images (but up to 4d) and all info/parameters including a full hardware state "snap shot" to NetCDF variables.
 You can use Gxsm4's own build in NetCDF data viewer to lookup every value stored. Open the file and in the Scan View open the side pane and go to the NetCDF tab as shown here:
 
-<img width="350" alt="Screenshot From 2025-11-22 19-57-46" src="https://github.com/user-attachments/assets/b40b0a84-3517-48b4-950a-313d85e09138" />
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/2cc3ce1d-7c08-4481-b4d6-932d1f1f71d2" />
+
 
 A header with Gxsm4 version and details about used hardware (if any) is followed by various dimension variables required for any array like data sets following. 
 
@@ -31,10 +32,6 @@ IMPORTANT: While float field contains the unit attributes, this assumes multipli
 Further rangex and rangey for scan size. Base unit here is Angstroems, but the unit may differ and is provided via attributes Info, label, var_unit, unit (holding Gxsm's internal unit identifier, see also https://github.com/pyzahl/Gxsm4/blob/master/core-source/gxsm_global.cpp )
 
 rangez is usually irrelevant, but it contains the data unit. To compute the value in the correct unit the unit-less data in FloatField.
-
-<img width="350" alt="Screenshot From 2025-11-22 19-59-57" src="https://github.com/user-attachments/assets/29eced82-cfd3-4929-9ee8-eb30d38b0570" />
-
-<img width="600" alt="Screenshot From 2025-11-22 19-59-18" src="https://github.com/user-attachments/assets/29dcf4d0-3370-47a0-a236-7c2c50ccf627" />
 
 Further SPM specific parameters like Bias, Setpoints, etc. are provided via hardware specific parameter attachments and names differ between hardware generations. Examples for latest RPSPMC:
 
