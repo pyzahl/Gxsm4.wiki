@@ -40,7 +40,168 @@ and
 the STM current setpoint for the Z-Servo (Feedback) can be found via "JSON_RedPACPALL_SPMC_Z_SERVO_SETPOINT".
 
 
-# Example Gxsm4 NC file
+# Example with basic data only
+~~~
+netcdf STM0815-Xp-Current {
+dimensions:
+	time = 1 ;
+	value = 1 ;
+	dimy = 1000 ;
+	dimx = 1000 ;
+	...
+variables:
+	float FloatField(time, value, dimy, dimx) ;
+		FloatField:long_name = "FLOAT: single precision floating point data field" ;
+		FloatField:var_units_hint = "raw DAC/Volts/FPGA raw/counter/... values of multi dimensional data field. The data Unit is defined when multipling by dz and using the dz unit." ;
+		FloatField:Info = "The value for Current is 0.551496 nA.\nNOTE: This is the final Unit after scaling by dz. Test/Reference value given here is at index (0,0,0,0) * dz." ;
+		FloatField:label = "Current" ;
+		FloatField:var_unit = "nA" ;
+		FloatField:unit = "nA" ;
+		FloatField:ZLabel = "Current" ;
+		FloatField:unit_x_dz = "nA" ;
+		FloatField:ZSrcUnit = "nA" ;
+	double time(time) ;
+		time:long_name = "Time since reftime (actual time scanning) or other virtual in time changeing parameter" ;
+		time:short_name = "Scan Time" ;
+		time:dimension_unit_info = "actual data dimension for SrcType in time element dimension" ;
+		time:label = "Time" ;
+		time:unit = "s" ;
+	float value(value) ;
+		value:long_name = "Image Layers of SrcType at Values" ;
+		value:label = "Volt" ;
+		value:unit = "V" ;
+		value:Info = "The value for Volt is 0 V.\nLookup Value Dimension index to Value" ;
+		value:var_unit = "V" ;
+		value:unitSymbol = "V" ;
+	float dimx(dimx) ;
+		dimx:long_name = "# Pixels in X, contains X-Pos Lookup" ;
+		dimx:extra_info = "X-Lookup without offset" ;
+		dimx:Info = "NOTE: This length value is alwalys stored in Angstroems.\nThe value for L is -200 Å in the user prefferred display unit." ;
+		dimx:label = "L" ;
+		dimx:var_unit = "Å" ;
+		dimx:unit = "AA" ;
+	float dimy(dimy) ;
+		dimy:long_name = "# Pixels in Y, contains Y-Pos Lookup" ;
+		dimy:extra_info = "Y-Lookup without offset" ;
+		dimy:Info = "NOTE: This length value is alwalys stored in Angstroems.\nThe value for L is 200 Å in the user prefferred display unit." ;
+		dimy:label = "L" ;
+		dimy:var_unit = "Å" ;
+		dimy:unit = "AA" ;
+	double rangex ;
+		rangex:Info = "NOTE: This length value is alwalys stored in Angstroems.\nThe value for L is 400 Å in the user prefferred display unit." ;
+		rangex:label = "L" ;
+		rangex:var_unit = "Å" ;
+		rangex:unit = "AA" ;
+	double rangey ;
+		rangey:Info = "NOTE: This length value is alwalys stored in Angstroems.\nThe value for L is 400 Å in the user prefferred display unit." ;
+		rangey:label = "L" ;
+		rangey:var_unit = "Å" ;
+		rangey:unit = "AA" ;
+	double rangez ;
+		rangez:Info = "The value for Current is 1000 nA." ;
+		rangez:label = "Current" ;
+		rangez:var_unit = "nA" ;
+		rangez:unit = "nA" ;
+	double dx ;
+		dx:Info = "NOTE: This length value is alwalys stored in Angstroems.\nThe value for L is 1 Å in the user prefferred display unit." ;
+		dx:label = "L" ;
+		dx:var_unit = "Å" ;
+		dx:unit = "AA" ;
+	double dy ;
+		dy:Info = "NOTE: This length value is alwalys stored in Angstroems.\nThe value for L is 57.1429 Å in the user prefferred display unit." ;
+		dy:label = "L" ;
+		dy:var_unit = "Å" ;
+		dy:unit = "AA" ;
+	double dz ;
+		dz:Info = "The value for Current is 1 nA." ;
+		dz:label = "Current" ;
+		dz:var_unit = "nA" ;
+		dz:unit = "nA" ;
+	double offsetx ;
+		offsetx:Info = "NOTE: This length value is alwalys stored in Angstroems.\nThe value for L is 2000 Å in the user prefferred display unit." ;
+		offsetx:label = "L" ;
+		offsetx:var_unit = "Å" ;
+		offsetx:unit = "AA" ;
+	double offsety ;
+		offsety:Info = "NOTE: This length value is alwalys stored in Angstroems.\nThe value for L is -1000 Å in the user prefferred display unit." ;
+		offsety:label = "L" ;
+		offsety:var_unit = "Å" ;
+		offsety:unit = "AA" ;
+	double alpha ;
+		alpha:unit = "Grad" ;
+ 		alpha:label = "Rotation" ;
+
+	double JSON_RedPACPALL_SPMC_BIAS ;
+                JSON_RedPACPALL_SPMC_BIAS:long_name = "JSON_RedPACPALL_SPMC_BIAS" ;
+                JSON_RedPACPALL_SPMC_BIAS:short_name = "SPMC_BIAS" ;
+                JSON_RedPACPALL_SPMC_BIAS:var_unit = "V" ;
+
+        double JSON_RedPACPALL_SPMC_BIAS_MONITOR ;
+                JSON_RedPACPALL_SPMC_BIAS_MONITOR:long_name = "JSON_RedPACPALL_SPMC_BIAS_MONITOR" ;
+                JSON_RedPACPALL_SPMC_BIAS_MONITOR:short_name = "SPMC_BIAS_MONITOR" ;
+                JSON_RedPACPALL_SPMC_BIAS_MONITOR:var_unit = "V" ;
+  
+data:
+
+ FloatField =
+  0.5514958, 0.5514981, 0.5514992, 0.5514982, 0.5514983, 0.5514987, ...
+  0.5514995, 0.5514987, 0.5514987, 0.5514987, 0.5514979, 0.5514984, ...
+  ...;
+
+ time = 2 ;
+
+ value = 0 ;
+
+ dimx = -200, -199.5, ... ;
+
+ dimy = 200, 199.5, ... ;
+
+ ...
+
+ rangex = 400 ;
+
+ rangey = 400 ;
+
+ rangez = 1000 ;
+
+ dx = 57.1428571428571 ;
+
+ dy = 57.1428571428571 ;
+
+ dz = 1 ;
+
+ ...
+ 
+ offsetx = 2000 ;
+
+ offsety = -1000 ;
+
+ alpha = 0 ;
+
+ ...
+
+ JSON_RedPACPALL_SPMC_ALPHA = 0 ;
+
+ JSON_RedPACPALL_SPMC_BIAS_MONITOR = 2 ;
+
+ JSON_RedPACPALL_SPMC_BIAS = 2 ;
+
+ JSON_RedPACPALL_SPMC_SET_SCANPOS_X = 0 ;
+
+ JSON_RedPACPALL_SPMC_SET_SCANPOS_Y = 0 ;
+
+ JSON_RedPACPALL_SPMC_SET_OFFSET_X = 1.999998 ;
+
+ JSON_RedPACPALL_SPMC_SET_OFFSET_Y = -0.999999 ;
+
+ ...
+
+}
+
+~~~
+
+
+# Complete Example Gxsm4 NC file (RPSPMC connected)
 Using the ncdump utility:
 ~~~
 netcdf NC4Tst025-Xp-Current {
