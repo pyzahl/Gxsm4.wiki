@@ -25,17 +25,20 @@ The next important section all the dimension variables required for any array li
 
 The most basic required information about a SPM image are:
 
-* **_dimx_**, **_dimy_** (number points in X and Y),
-* **_time_** (time dimension in case of movie data, number time frames.) = 1 for a single image
-* **_value_** (value dimension in case of an extra dimension for any varying parameter is used, normally none and = 1).
+### Dimensions
 
-Further **_dimx_**, **_dimy_**, value contain index to X/Y/Value mapping lookups to determine the coordinates in real-world units along with the offsetx/y parameters and data set rotation angle give as alpha.
+* **_dimx_**, **_dimy_**: number points in X and Y
+* **_time_**: time dimension in case of movie data, number time frames. = 1 for a single image
+* **_value_**: value dimension in case of an extra dimension for any varying parameter is used, normally none and = 1.
 
-* **dx**,**dy** (data point spacing)
-* **dz** data scale to unit factor. Data in **FloatField** has the unit as of **dz** after multiplication with dz:
-* **FloatField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: Raw data values as provided from hardware, no particular unit until multiplied by dz. **IMPORTANT**: While **FloatField** contains the unit attributes, this assumes multiplication with **dz** for the correct scale.
-* **rangex**, **rangey** defines the scan range or image size. Base units here are Angstroems, but the unit may differ in future and is provided via attributes Info, label, var_unit, unit (holding Gxsm's internal unit identifier, see also https://github.com/pyzahl/Gxsm4/blob/master/core-source/gxsm_global.cpp )
-**rangez** is irrelevant for 2d data sets, but it contains the **FloatField**'s assigned unit used by Gxsm. To compute the value in the correct units the unit-less data in **FloatField** must be scaled by dz.
+### Values
+* **dimx**[**_dimx_**], **dimy**[**_dimy_**]: arrays containing index to X/Y/Value mapping as lookups to determine the coordinates in real-world units. Transformation to world coordinates: Apply data set rotation angle given by **alpha** around image center and add the **offsetx**, **offsety** parameters to get final world coordinates.
+* **dx**,**dy**: data point spacing
+* **dz**: data scale to unit factor. Data in **FloatField** has the unit as of **dz** after multiplication with **dz**.
+* **alpha**: image rotation around center
+* **FloatField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: Raw data values as provided from hardware, no particular unit until multiplied by dz. **IMPORTANT**: While **FloatField** contains the unit attributes, this assumes multiplication with **dz** for the correct scale. Top left is index [0,0,0,0].
+* **rangex**, **rangey**: the scan range or image size. Base units here are Angstroems, but the unit may differ in future and is provided via attributes Info, label, var_unit, unit (holding Gxsm's internal unit identifier, see also https://github.com/pyzahl/Gxsm4/blob/master/core-source/gxsm_global.cpp )
+**rangez**: is irrelevant for 2d data sets, but it contains the **FloatField**'s assigned unit used by Gxsm. To compute the value in the correct units the unit-less data in **FloatField** must be scaled by dz.
 
 Further SPM specific parameters like Bias, Setpoints, etc. are provided via hardware specific parameter attachments and names differ between hardware generations. Examples for latest RPSPMC:
 
