@@ -45,9 +45,9 @@ To compute the value in the correct units the unit-less data in **FloatField** m
 
 Further SPM specific parameters like Bias, Setpoints, etc. are provided via hardware specific parameter attachments and names differ between hardware generations. Examples for latest RPSPMC:
 
-Actual output DAC value of the Bias is stored in "JSON_RedPACPALL_SPMC_BIAS"
+Actual output DAC value of the Bias is stored in **JSON_RedPACPALL_SPMC_BIAS**
 and 
-the STM current setpoint for the Z-Servo (Feedback) can be found via "JSON_RedPACPALL_SPMC_Z_SERVO_SETPOINT".
+the STM current setpoint for the Z-Servo (Feedback) can be found via **JSON_RedPACPALL_SPMC_Z_SERVO_SETPOINT**.
 
 While the user provided values (may be scaled according to Gxsm preferences in case of gains, etc.) are stored also (RPSPMC) as shown in the last image as for example:
 
