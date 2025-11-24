@@ -94,7 +94,7 @@ Here is the Gxsm4 C code checking for all possible data sets:
 With installed Gxsm4 any Linux file browser (Thunar, Nautilus, ..) will auto-thumbnail Gxsm .nc files like this:
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/15c0f867-ccf0-4db5-89a0-321ae7eb5f04" />
 
-A those example data files are provided here:
+A those example data files are provided here with a example pdf export for the Topo (STM) channel using Gxsm's build in Scan->File->Save Drawing (pdf, svg, png) function with Legend/Scalebar enabled:
 
 https://github.com/pyzahl/Gxsm4/tree/master/thumbnailers/test-data
 
