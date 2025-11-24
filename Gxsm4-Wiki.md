@@ -16,6 +16,7 @@ You can use Gxsm4's own built-in NetCDF data viewer to lookup every value stored
 Open the file and in the Scan View, open the side pane and go to the NetCDF tab as shown here:
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/2cc3ce1d-7c08-4481-b4d6-932d1f1f71d2" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/1d4050b1-9070-4543-ba41-112fbc396ee3" />
 
 A global attibutes contain Gxsm4 version and details about used hardware (if any).
 The next important section all the dimension variables required for any array like data set. 
