@@ -13,12 +13,14 @@ Gxsm stores images (up to 4d) and all info/parameters including a full hardware 
 Each data/scan channel is stored to a individual nc file, the advantage is to have automate thumbnailing and quick visuals in any file browser for all channel, plus easy data management.
 
 You can use Gxsm4's own built-in NetCDF data viewer to lookup every value stored.
-Open the file and in the Scan View, open the side pane and go to the NetCDF tab as shown here:
+Open the file and in the Scan View, open the side pane and go to the NetCDF tab as shown here with key paramaters checked:
 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/2cc3ce1d-7c08-4481-b4d6-932d1f1f71d2" />
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/1d4050b1-9070-4543-ba41-112fbc396ee3" />
+<img width="500" alt="Screenshot From 2025-11-23 21-19-43" src="https://github.com/user-attachments/assets/8eed5de1-a0c1-41ea-98b5-bae09a3d1ad9" />
+<img width="500" alt="Screenshot From 2025-11-23 21-04-39" src="https://github.com/user-attachments/assets/8fe239ef-56b7-49fa-b197-0d0c958cf849" />
+<img width="500" alt="Screenshot From 2025-11-23 21-05-57" src="https://github.com/user-attachments/assets/4c582916-de15-4225-a0db-8d1b9b8c3067" />
+<img width="500" alt="Screenshot From 2025-11-23 21-07-08" src="https://github.com/user-attachments/assets/a5d90494-0313-44f7-ad19-c3b7074e18e0" />
 
-A global attibutes contain Gxsm4 version and details about used hardware (if any).
+A global attributes contain Gxsm4 version and details about used hardware (if any).
 The next important section all the dimension variables required for any array like data set. 
 
 The most basic required information about a SPM image are:
@@ -43,9 +45,16 @@ To compute the value in the correct units the unit-less data in **FloatField** m
 
 Further SPM specific parameters like Bias, Setpoints, etc. are provided via hardware specific parameter attachments and names differ between hardware generations. Examples for latest RPSPMC:
 
-Bias is stored in "JSON_RedPACPALL_SPMC_BIAS"
+Actual output DAC value of the Bias is stored in "JSON_RedPACPALL_SPMC_BIAS"
 and 
 the STM current setpoint for the Z-Servo (Feedback) can be found via "JSON_RedPACPALL_SPMC_Z_SERVO_SETPOINT".
+
+While the user provided values (may be scaled according to Gxsm preferences in case of gains, etc.) are stored also (RPSPMC) as shown in the last image as for example:
+
+* **rpspmc_hwi_Bias**: Bias Voltage
+* **rpspmc_hwi_Z_Servo_SetPoint**: (STM: Current, else may be some voltage for linear servo mode in classic AFM mode) Setpoint
+* **rpspmc_hwi_Z_Servo_CZ_SetPoint**: Const Z Setpoint
+* **rpspmc_hwi_Z_Servo_FLevel**: in Const Z Mode: max. Current/Z_Servo_SetPoint before transitioning into normal regulation "above" Const Z Setpoint
 
 
 # Example 1
