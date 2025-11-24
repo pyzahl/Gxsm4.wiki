@@ -92,7 +92,7 @@ Here is the Gxsm4 C code checking for all possible data sets:
 # Test Data in latest NetCDF format
 
 With installed Gxsm4 any Linux file browser (Thunar, Nautilus, ..) will auto-thumbnail Gxsm .nc files liek this:
-<img width="1116" height="1008" alt="image" src="https://github.com/user-attachments/assets/15c0f867-ccf0-4db5-89a0-321ae7eb5f04" />
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/15c0f867-ccf0-4db5-89a0-321ae7eb5f04" />
 
 A those example data files are provided here:
 
