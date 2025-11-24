@@ -63,8 +63,8 @@ Besides the default modern hardware **FloatField** (C float) for image data Gxsm
 * **DoubleField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: DOUBLE, after some math or data transform operations
 * **ByteField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: BYTE, after some math or data transform operations
 * **Intensity**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: ULONG, 64bit Unsigned Int default for SPALEED-D2D, Counting data
-* **ComplexDoubleField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: DOUBLE[2] after some math, example: result of FFT processing; **_value__**=2 for Re, Im
-* **RGBA_ByteField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: BYTE[4] is Gxsm's native color data format; **_value__**=4 for RGBA
+* **ComplexDoubleField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: DOUBLE[2] after some math, example: result of FFT processing; **_value_**=2 for Re, Im
+* **RGBA_ByteField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: BYTE[4] is Gxsm's native color data format; **_value_**=4 for RGBA
 
 
 Here is the Gxsm4 C code checking for all possible data sets:
