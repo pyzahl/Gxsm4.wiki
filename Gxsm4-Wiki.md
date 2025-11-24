@@ -89,6 +89,9 @@ Here is the Gxsm4 C code checking for all possible data sets:
                 else { // failed looking for Gxsm data!!
 ~~~
 
+# Test Data in latest NetCDF format
+https://github.com/pyzahl/Gxsm4/tree/master/thumbnailers/test-data
+
 # Example 1
 Shown are selected basic parameters only:
 ~~~
