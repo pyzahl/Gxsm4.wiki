@@ -37,6 +37,7 @@ The most basic required information about a SPM image are:
 * **dz**: data scale to unit factor. Data in **FloatField** has the unit as of **dz** after multiplication with **dz**.
 * **alpha**: image rotation around center
 * **FloatField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: Raw data values as provided from hardware, no particular unit until multiplied by dz. **IMPORTANT**: While **FloatField** contains the unit attributes, this assumes multiplication with **dz** for the correct scale. Top left is index [0,0,0,0].
+* NOTE: all newer Gxsm HwI/hardware is using Floating Point precision for image data storage. However, Gxsm is capable manging all basic C types as native data storage (in memory) and will store data in differnt names "Data" arrays, for example from veru old hardware, or very old nc files you will find other 4 dim objects instead. Or after data processing actions Gxsm->Math... particular Gxsm->Transform allows data conversions. See below for details.
 * **rangex**, **rangey**: the scan range or image size. Base units here are Angstroems, but the unit may differ in future and is provided via attributes Info, label, var_unit, unit (holding Gxsm's internal unit identifier, see also https://github.com/pyzahl/Gxsm4/blob/master/core-source/gxsm_global.cpp )
 **rangez**: is irrelevant for 2d data sets, but it contains the **FloatField**'s assigned unit used by Gxsm. To compute the value in the correct units the unit-less data in **FloatField** must be scaled by dz.
 
@@ -53,6 +54,40 @@ While the user provided values (may be scaled according to Gxsm preferences in c
 * **rpspmc_hwi_Z_Servo_CZ_SetPoint**: Const Z Setpoint
 * **rpspmc_hwi_Z_Servo_FLevel**: in Const Z Mode: max. Current/Z_Servo_SetPoint before transitioning into normal regulation "above" Const Z Setpoint
 
+## Other data types than Float
+
+Beside the default modern hardware **FloatField** (C float) for image data Gxsm can handle also the following:
+
+* **FloatField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: default for MK2/3 HwI, RPSPMC
+* **DoubleField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: after some math or data transform operations
+* **ByteField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: after some math or data transform operations
+* **Intensity**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: 64bit Unsigned Int default for SPALEED-D2D, Counting data
+* **ComplexDoubleField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: after some math, example: result of FFT processing; **_value__**=2 for Re, Im
+* **RGBA_ByteField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: Gxsm's native color data format; **_value__**=4 for RGBA
+
+
+
+Here is the Gxsm4 C code checking for all possible data sets:
+~~~
+                // try Topo Scan
+                netCDF::NcVar Data = nc.getVar("H"); // try origial historic image data var name
+
+                if (! Data.isNull ())
+                        main_get_gapp ()->progress_info_set_bar_text ("Historic SHORT type data", 2), progress_info << "DataVar: >H<" << std::endl, zdata_typ=ZD_SHORT;
+                else if (! (Data = nc.getVar("Intensity")).isNull ()) // try Diffract Scan data, aka D2D
+                        main_get_gapp ()->progress_info_set_bar_text ("Type LONG", 2), progress_info << "DataVar: >Intensity<" << std::endl, zdata_typ=ZD_LONG; // used by "Intensity" -- diffraction counts
+                else if (! (Data = nc.getVar("FloatField")).isNull ()) // try Float Data, all new hardware uses Float Type
+                 	main_get_gapp ()->progress_info_set_bar_text ("Type FLOAT", 2), progress_info << "DataVar: >FloatField<" << std::endl, zdata_typ=ZD_FLOAT;
+                else if (! (Data = nc.getVar("DoubleField")).isNull ()) // try Double Data
+                 	main_get_gapp ()->progress_info_set_bar_text ("Type DOUBLE", 2), progress_info << "DataVar: >DoubleField<" << std::endl, zdata_typ=ZD_DOUBLE;
+                else if (! (Data = nc.getVar("ByteField")).isNull ())        // Try Byte
+                        main_get_gapp ()->progress_info_set_bar_text ("Type BYTE", 2), progress_info << "DataVar: >ByteField<" << std::endl, zdata_typ=ZD_BYTE;
+                else if (! (Data = nc.getVar("ComplexDoubleField")).isNull ()) // Try Complex
+                        main_get_gapp ()->progress_info_set_bar_text ("Type COMPLEX", 2), progress_info << "DataVar: >ComplexDoubleField<" << std::endl, zdata_typ=ZD_COMPLEX;
+                else if (! (Data = nc.getVar("RGBA_ByteField")).isNull ()) // Try RGBA Byte / Color Image Type
+                        main_get_gapp ()->progress_info_set_bar_text ("Type RGBA", 2), progress_info << "DataVar: >RGBA ByteField<" << std::endl, zdata_typ=ZD_RGBA;
+                else { // failed looking for Gxsm data!!
+~~~
 
 # Example 1
 Shown are selected basic parameters only:
