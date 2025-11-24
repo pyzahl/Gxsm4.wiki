@@ -54,7 +54,7 @@ While the user provided values (may be scaled according to Gxsm preferences in c
 * **rpspmc_hwi_Z_Servo_CZ_SetPoint**: Const Z Setpoint
 * **rpspmc_hwi_Z_Servo_FLevel**: in Const Z Mode: max. Current/Z_Servo_SetPoint before transitioning into normal regulation "above" Const Z Setpoint
 
-## Other data types variable names than FloatField
+## Other data type variable names than FloatField
 
 Besides the default modern hardware **FloatField** (C float) for image data Gxsm also handles the following, particular very old Gxsm .nc data files may contain:
 
