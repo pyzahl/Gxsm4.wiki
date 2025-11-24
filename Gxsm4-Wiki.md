@@ -54,17 +54,17 @@ While the user provided values (may be scaled according to Gxsm preferences in c
 * **rpspmc_hwi_Z_Servo_CZ_SetPoint**: Const Z Setpoint
 * **rpspmc_hwi_Z_Servo_FLevel**: in Const Z Mode: max. Current/Z_Servo_SetPoint before transitioning into normal regulation "above" Const Z Setpoint
 
-## Other data types than Float
+## Other data types variable names than FloatField
 
-Beside the default modern hardware **FloatField** (C float) for image data Gxsm can handle also the following:
+Besides the default modern hardware **FloatField** (C float) for image data Gxsm also handles the following, particular very old Gxsm .nc data files may contain:
 
-* **FloatField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: default for MK2/3 HwI, RPSPMC
-* **DoubleField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: after some math or data transform operations
-* **ByteField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: after some math or data transform operations
-* **Intensity**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: 64bit Unsigned Int default for SPALEED-D2D, Counting data
-* **ComplexDoubleField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: after some math, example: result of FFT processing; **_value__**=2 for Re, Im
-* **RGBA_ByteField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: Gxsm's native color data format; **_value__**=4 for RGBA
-
+* **H**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: SHORT data field. Used by Xxsm, Gxsm2, classic and very old hardware SR1-STD, Innovative DSP/STM data
+* **FloatField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: FLOAT, default for MK2/3 HwI, RPSPMC
+* **DoubleField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: DOUBLE, after some math or data transform operations
+* **ByteField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: BYTE, after some math or data transform operations
+* **Intensity**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: ULONG, 64bit Unsigned Int default for SPALEED-D2D, Counting data
+* **ComplexDoubleField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: DOUBLE[2] after some math, example: result of FFT processing; **_value__**=2 for Re, Im
+* **RGBA_ByteField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: BYTE[4] is Gxsm's native color data format; **_value__**=4 for RGBA
 
 
 Here is the Gxsm4 C code checking for all possible data sets:
