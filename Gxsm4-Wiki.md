@@ -12,7 +12,7 @@ You may also use this HDF (includes NetCDF4) web based viewer: https://hdfviewer
 Gxsm stores images (up to 4d) and all info/parameters including a full hardware state "snap shot" to NetCDF variables.
 Each data/scan channel is stored to a individual nc file, the advantage is to have automate thumbnailing and quick visuals in any file browser for all channel, plus easy data management.
 
-You can use Gxsm4's own built-in NetCDF data viewer to lookup every value stored.
+You can use Gxsm4's own built-in customized NetCDF data viewer to lookup every value stored. Customized: it looks for assigned units and does according value formattings.
 Open the file and in the Scan View, open the side pane and go to the NetCDF tab as shown here with key paramaters checked:
 
 <img width="500" alt="Screenshot From 2025-11-23 21-19-43" src="https://github.com/user-attachments/assets/8eed5de1-a0c1-41ea-98b5-bae09a3d1ad9" />
