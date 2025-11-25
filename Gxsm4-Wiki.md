@@ -43,7 +43,7 @@ The most basic required information about a SPM image are:
 
 ### Recommended calculation for "Z" values from **FloatField** to get correct value in units:
 
-Z-Unit  = get_attr_or_None(f['rangez'], 'unit') ;  contains for example 'AA' for Angstroems, but mostly Si units with scale prefix lile 'mV', 'nm', 's' or 'sec', 'nA', 'pA', 'Hz', 'deg' for angles in 360 scale, etc.
+Z-Unit  = get_attr_or_None(f['rangez'], 'unit') ;  contains for example 'AA' for Angstroems, but mostly Si units with scale prefix like 'mV', 'nm', 's' or 'sec', 'nA', 'pA', 'Hz', 'deg' for angles in 360 scale, etc.
 
 z-Value in Z-Units := FloatField[] * **dz**
 
