@@ -39,7 +39,15 @@ The most basic required information about a SPM image are:
 * **FloatField**[**_time_**, **_value_**, **_dimy_**, **_dimx_**]: Raw data values as provided from hardware, no particular unit until multiplied by dz. **IMPORTANT**: While **FloatField** contains the unit attributes, this assumes multiplication with **dz** for the correct scale. Top left is index [0,0,0,0].
 * NOTE: all newer Gxsm HwI/hardware is using Floating Point precision for image data storage (**FloatField**). However, Gxsm is capable manging all basic C types as native data storage (in memory) and will store data historically in differntly named "Data" arrays, for example from very old hardware, or very old nc files you will find other 4 dim objects instead like **H**, **Intensity**, **DoubelField**, ... Or after data processing actions Gxsm->Math... particular Gxsm->Transform allows data conversions. See section below for details.
 * **rangex**, **rangey**: the scan range or image size. Base units here are Angstroems, but the unit may differ in future and is provided via attributes Info, label, var_unit, unit (holding Gxsm's internal unit identifier, see also https://github.com/pyzahl/Gxsm4/blob/master/core-source/gxsm_global.cpp )
-**rangez**: is irrelevant for 2d data sets, but it contains the **FloatField**'s assigned unit used by Gxsm. To compute the value in the correct units the unit-less data in **FloatField** must be scaled by dz.
+* **rangez**: is irrelevant for 2d data sets, but it contains the **FloatField**'s assigned "Z" unit used by Gxsm. To compute the value in the correct units the unit-less data in **FloatField** must be scaled by dz.
+
+### Recommended calculation for "Z" values from **FloatField** to get correct value in units:
+
+Z-Unit  = get_attr_or_None(f['rangez'], 'unit') ;  contains for example 'AA' for Angstroems, but mostly Si units with scale prefix lile 'mV', 'nm', 's' or 'sec', 'nA', 'pA', 'Hz', 'deg' for angles in 360 scale, etc.
+
+z-Value in Z-Units := FloatField[] * **dz**
+
+### Basic SPM paramaters
 
 Further SPM specific parameters like Bias, Setpoints, etc. are provided via hardware specific parameter attachments and names differ between hardware generations. Examples for latest RPSPMC:
 
