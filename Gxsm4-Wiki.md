@@ -9,6 +9,8 @@ NetCDF is free and open, and various data analysis tools do support direct NetCD
 This includes Python and Matlab to mention a few.
 You may also use this HDF (includes NetCDF4) web based viewer: https://hdfviewer.com/
 
+FYI: When you "save as netCDF4" using the netcdf4 library, you are essentially saving an HDF5 file that adheres to the netCDF data model and conventions. This approach offers a simpler, standardized API while leveraging the performance and advanced features (like compression and parallel I/O) of the underlying HDF5 library.
+
 Gxsm stores images (up to 4d) and all info/parameters including a full hardware state "snap shot" to NetCDF variables.
 Each data/scan channel is stored to a individual nc file, the advantage is to have automate thumbnailing and quick visuals in any file browser for all channel, plus easy data management.
 
